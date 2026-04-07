@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RR RAMIREZ S.A.C. | Ingeniería y Construcción</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --azul-corp: #002e5d;
+            --celeste-accion: #00befa;
+            --azul-brillante: #00aaff;
+            --gris-claro: #f8f9fa;
+            --blanco: #ffffff;
+            --negro-suave: #222222;
+            --transicion: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--blanco); color: var(--negro-suave); scroll-behavior: smooth; overflow-x: hidden; }
+
+        /* Navegación */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 7%; background-color: var(--azul-corp); color: white;
+            position: sticky; top: 0; z-index: 1000; transition: var(--transicion);
+        }
+        .navbar.scrolled { padding: 5px 7%; background: rgba(0, 46, 93, 0.98); box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+
+        .logo-container { display: flex; align-items: center; gap: 18px; text-decoration: none; color: white; }
+        
+        /* --- EL LOGO EN CÍRCULO --- */
+        .logo-circle {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--celeste-accion);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            overflow: hidden;
+            transition: var(--transicion);
+        }
+
+        .main-logo { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            display: block;
+        }
+
+        .logo-container:hover .logo-circle {
+            transform: scale(1.1) rotate(5deg);
+            border-color: var(--blanco);
+            box-shadow: 0 0 20px var(--celeste-accion);
+        }
+
+        .brand-name { 
+            font-weight: 800; 
+            font-size: 1.4rem; 
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Nav Links */
+        .nav-links { display: flex; list-style: none; gap: 30px; transition: var(--transicion); }
+        .nav-links a { color: white; text-decoration: none; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; transition: 0.3s; opacity: 0.8; position: relative;}
+        .nav-links a:hover, .nav-links a.active-link { opacity: 1; color: var(--celeste-accion); }
+        
+        /* Subrayado animado interactivo */
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--celeste-accion); transition: var(--transicion); }
+        .nav-links a:hover::after, .nav-links a.active-link::after { width: 100%; }
+
+        /* Botón Menú Móvil */
+        .menu-toggle { display: none; font-size: 1.8rem; color: white; cursor: pointer; transition: var(--transicion); }
+        .menu-toggle:hover { color: var(--celeste-accion); }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,46,93,0.4), rgba(0,46,93,0.6)), url('Trabajador colocando losas en techo.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; align-items: center; justify-content: center; color: white; text-align: center;
+        }
+        .hero-content { opacity: 0; transform: translateY(30px); transition: 1s ease-out; }
+        .hero-content.visible { opacity: 1; transform: translateY(0); }
+        
+        .hero h1 { font-size: 2.8rem; margin-bottom: 15px; text-shadow: 2px 2px 5px rgba(0,0,0,0.7); letter-spacing: 1px; }
+        .hero p { font-size: 1.4rem; font-weight: 300; margin-bottom: 35px; letter-spacing: 3px; text-shadow: 1px 1px 4px rgba(0,0,0,0.7); }
+        
+        .btn-hero { background: var(--celeste-accion); color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; transition: 0.3s; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .btn-hero:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 20px rgba(0, 190, 250, 0.4); }
+
+        /* Estadísticas */
+        .stats { display: flex; justify-content: space-around; padding: 60px 10%; background: var(--azul-corp); color: white; text-align: center; flex-wrap: wrap; gap: 30px; }
+        .stat-item h3 { font-size: 3rem; color: var(--celeste-accion); margin-bottom: 5px; }
+        .stat-item p { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Secciones Generales */
+        section { padding: 100px 10%; transition: 0.8s; opacity: 0; transform: translateY(40px); }
+        section.reveal { opacity: 1; transform: translateY(0); }
+        .section-title { color: var(--azul-corp); font-size: 2.5rem; margin-bottom: 50px; text-align: center; width: 100%; text-transform: uppercase; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 4px; background: var(--azul-brillante); margin: 15px auto; border-radius: 2px; }
+
+        /* Quienes Somos Detalle */
+        .nosotros-intro { font-size: 1.1rem; max-width: 900px; margin: 0 auto 40px; color: #555; text-align: center; }
+        .nosotros-intro br { display: block; content: ""; margin-top: 5px; } 
+        
+        .nosotros-cards { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; }
+        .nosotros-card { background: #fdfdfd; padding: 40px; border-radius: 12px; flex: 1; min-width: 320px; border-top: 5px solid var(--azul-corp); box-shadow: 0 5px 25px rgba(0,0,0,0.05); cursor: pointer; }
+        .nosotros-card h3 { color: var(--azul-corp); font-size: 1rem; margin-bottom: 20px; letter-spacing: 2px; transition: var(--transicion); }
+        .nosotros-card p { color: #555; line-height: 1.8; font-size: 0.95rem; }
+
+        /* Diferenciales */
+        #diferenciales { background-color: var(--gris-claro); padding-bottom: 120px; }
+        .diferenciales-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .diferencial-item { background: white; padding: 50px; border-radius: 12px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.03); cursor: pointer; }
+        .Differential-icon { color: var(--azul-corp); font-size: 3rem; margin-bottom: 30px; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .diferencial-item:hover .Differential-icon { transform: scale(1.2) rotate(10deg); color: var(--celeste-accion); }
+        .diferencial-item h4 { color: var(--negro-suave); font-size: 1.2rem; margin-bottom: 20px; }
+        .diferencial-item p { color: #666; font-size: 0.95rem; line-height: 1.7; }
+
+        /* Servicios Detalle */
+        .servicios-detalle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .servicio-detalle-card { background: white; padding: 60px; border-radius: 15px; box-shadow: 0 15px 50px rgba(0,0,0,0.05); cursor: pointer; }
+        .Service-detalle-icon { color: var(--azul-corp); font-size: 2.8rem; margin-bottom: 40px; transition: var(--transicion); }
+        .servicio-detalle-card:hover .Service-detalle-icon { transform: translateX(10px); color: var(--celeste-accion); }
+        .servicio-detalle-card h3 { color: var(--azul-corp); font-size: 1.3rem; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 1px; }
+        .servicio-list { list-style: none; }
+        .servicio-list li { color: #555; position: relative; padding-left: 30px; margin-bottom: 20px; font-size: 0.95rem; line-height: 1.6; transition: var(--transicion); }
+        .servicio-list li:hover { transform: translateX(5px); color: var(--negro-suave); }
+        .servicio-list li::before { content: '✓'; color: var(--azul-corp); position: absolute; left: 0; top: 0; font-weight: bold; font-size: 1.1rem; }
+
+        /* Proyectos Bicentenario */
+        .project-subtitle { font-size: 1.1rem; text-align: center; color: #777; margin: -30px auto 70px; }
+        #proyectos-bicentenario { padding-top: 120px; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .project-card { position: relative; border-radius: 15px; overflow: hidden; height: 350px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .project-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .project-overlay { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0, 46, 93, 0.9); color: white; display: flex; flex-direction: column; 
+            justify-content: center; padding: 30px; opacity: 0; transition: 0.4s; transform: translateY(20px);
+        }
+        .project-card:hover img { transform: scale(1.1); }
+        .project-card:hover .project-overlay { opacity: 1; transform: translateY(0); }
+        .project-overlay h4 { font-size: 1.1rem; margin-bottom: 10px; text-transform: uppercase; transform: translateY(-20px); transition: 0.4s; opacity: 0; }
+        .project-card:hover .project-overlay h4 { transform: translateY(0); opacity: 1; }
+        .project-overlay p { font-size: 0.85rem; opacity: 0.8; }
+
+        /* Nuestros Clientes */
+        #clientes { background-color: var(--gris-claro); padding-top: 100px; padding-bottom: 100px; text-align: center; }
+        .clientes-img-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: center; padding: 0 20px;}
+        .clientes-img-container img { max-width: 100%; height: auto; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: var(--transicion); }
+        .clientes-img-container img:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+
+        /* Contacto / Caja de Correo */
+        #contacto { background-color: var(--blanco); }
+        .contact-container { display: flex; flex-wrap: wrap; gap: 40px; max-width: 1100px; margin: 0 auto; justify-content: center; }
+        .contact-info { flex: 1; min-width: 300px; }
+        .contact-info h3 { color: var(--azul-corp); font-size: 1.8rem; margin-bottom: 20px; }
+        .contact-info p { color: #555; line-height: 1.7; margin-bottom: 25px; font-size: 1.05rem; }
+        .contact-info .contact-detail { display: flex; align-items: flex-start; margin-bottom: 15px; font-size: 1.1rem; color: var(--negro-suave); font-weight: 500; transition: var(--transicion); }
+        .contact-info .contact-detail:hover { transform: translateX(5px); color: var(--azul-corp); }
+        .contact-info .contact-detail i { color: var(--celeste-accion); font-size: 1.5rem; margin-right: 15px; width: 30px; text-align: center; margin-top: 2px;}
+        
+        .contact-form-box { flex: 1; min-width: 320px; background: var(--gris-claro); padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-top: 5px solid var(--celeste-accion); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--azul-corp); font-size: 0.9rem; transition: var(--transicion); }
+        .form-control { width: 100%; padding: 12px 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; transition: var(--transicion); background: white; }
+        .form-control:focus { outline: none; border-color: var(--celeste-accion); box-shadow: 0 0 10px rgba(0, 190, 250, 0.2); transform: translateY(-2px); }
+        .form-control:focus + label { color: var(--celeste-accion); }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+        
+        .btn-submit { background: var(--azul-corp); color: white; border: none; padding: 15px 30px; border-radius: 50px; font-weight: bold; font-size: 1rem; width: 100%; cursor: pointer; transition: var(--transicion); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; }
+        .btn-submit:hover { background: var(--celeste-accion); box-shadow: 0 5px 15px rgba(0, 190, 250, 0.4); transform: translateY(-2px); }
+        .btn-submit:active { transform: translateY(0); }
+
+        /* WhatsApp */
+        .whatsapp { position: fixed; bottom: 30px; right: 30px; background: #25d366; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.3); transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .whatsapp:hover { transform: scale(1.15) rotate(10deg); }
+
+        /* Media Queries (Incluyendo Menú Interactivo) */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero p { font-size: 1rem; letter-spacing: 1px; }
+            .logo-circle { width: 55px; height: 55px; }
+            .contact-container { flex-direction: column; }
+            
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute; top: 100%; left: 0; width: 100%;
+                background: rgba(0, 46, 93, 0.98); flex-direction: column;
+                align-items: center; padding: 0; gap: 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); /* Oculto por defecto */
+                opacity: 0; pointer-events: none;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            }
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+                opacity: 1; pointer-events: all; padding: 20px 0;
+            }
+            .nav-links a { padding: 15px; width: 100%; text-align: center; display: block; }
+            .nav-links a::after { display: none; }
+            .nav-links a.active-link { background: rgba(255,255,255,0.1); color: var(--celeste-accion); }
+        }
+<a href="https://wa.me/51959705932?text=Hola%20somos%20RR%20Ram%C3%ADrez%2C%20%C2%BFen%20qu%C3%A9%20podemos%20ayudarle%3F" class="whatsapp" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="38" alt="WhatsApp">
+</a>
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="#inicio" class="logo-container">
+            <div class="logo-circle">
+                <img src="Edificio y carretera en azul.jpg" alt="Logo RR Ramírez" class="main-logo">
+            </div>
+            <span class="brand-name">RR RAMÍREZ S.A.C.</span>
+        </a>
+        
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#nosotros" class="nav-item">Nosotros</a></li>
+            <li><a href="#diferenciales" class="nav-item">Diferenciales</a></li>
+            <li><a href="#servicios-detalle" class="nav-item">Servicios</a></li>
+            <li><a href="#proyectos-bicentenario" class="nav-item">Proyectos</a></li>
+            <li><a href="#clientes" class="nav-item">Clientes</a></li>
+            <li><a href="#contacto" class="nav-item">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="hero-content" id="heroContent">
+            <h1>CONSTRUCCIÓN - ARQUITECTURA - INGENIERÍA</h1>
+            <p>"CONSTRUIMOS TUS SUEÑOS"</p>
+            <a href="#contacto" class="btn-hero">SOLICITAR COTIZACIÓN</a>
+        </div>
+    </header>
+
+    <div class="stats">
+        <div class="stat-item">
+            <h3 class="counter" data-target="18">0</h3>
+            <p>Años de Trayectoria</p>
+        </div>
+        <div class="stat-item">
+            <h3 class="counter" data-target="150">0</h3>
+            <p>Proyectos Logrados</p>
+        </div>
+        <div class="stat-item">
+            <h3 class="counter" data-target="100">0</h3>
+            <p>% de Garantía</p>
+        </div>
+    </div>
+
+    <section id="nosotros">
+        <h2 class="section-title">¿QUIÉNES SOMOS?</h2>
+        <p class="nosotros-intro">
+            Somos una empresa peruana con <strong>más de 18 años de experiencia</strong> en el rubro de la construcción, atendiendo las exigencias de nuestros clientes con seguridad, calidad y cumplimiento. Contamos con un equipo de élite: <br>
+            <strong>Arquitectos, Paisajistas, Topógrafos e Ingenieros Civiles, Mecánicos y Eléctricos.</strong>
+        </p>
+        <div class="nosotros-cards">
+            <div class="nosotros-card interactive-card">
+                <h3>MISIÓN</h3>
+                <p>Colaborar de manera proactiva en el desarrollo de nuestro país, con la más minuciosa atención al crecimiento y necesidades de nuestros clientes, garantizando seguridad, calidad y garantía.</p>
+            </div>
+            <div class="nosotros-card interactive-card">
+                <h3>VISIÓN</h3>
+                <p>Ser una empresa líder en construcción reconocida por su capacidad, puntualidad y cumplimiento de las más exigentes normas de seguridad e innovación constructiva.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="diferenciales" class="reveal">
+        <h2 class="section-title">¿POR QUÉ ELEGIRNOS?</h2>
+        <div class="diferenciales-grid">
+            <div class="diferencial-item interactive-card">
+                <i class="fas fa-shield-alt Differential-icon"></i>
+                <h4>Calidad ISO 9001</h4>
+                <p>Trabajamos con estándares internacionales y la normativa <strong>N° 056-2020-OSCE/SGE</strong> para un trabajo de excelencia.</p>
+            </div>
+            <div class="diferencial-item interactive-card">
+                <i class="fas fa-cube Differential-icon"></i>
+                <h4>Gestión BIM y Control</h4>
+                <p>Modulación técnica en <strong>Revit, AutoCAD y SketchUp</strong> para acabados de alta gama.</p>
+                <p>Control de plazos y recursos con <strong>Oracle Primavera</strong> para máxima eficiencia.</p>    
+            </div>
+            <div class="diferencial-item interactive-card">
+                <i class="fas fa-chart-line Differential-icon"></i>
+                <h4>Eficiencia de Costos</h4>
+                <p>Gestión óptima de presupuestos accesibles asegurando el equilibrio perfecto entre calidad técnica y rentabilidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios-detalle" class="reveal">
+        <h2 class="section-title">NUESTROS SERVICIOS</h2>
+        <div class="servicios-detalle-grid">
+            <div class="servicio-detalle-card interactive-card">
+                <i class="fas fa-helmet-safety Service-detalle-icon"></i>
+                <h3>CONSTRUCCIÓN</h3>
+                <ul class="servicio-list">
+                    <li>Ejecución de Obras Civiles (Edificaciones, carreteras, industriales).</li>
+                    <li>Ejecución de Obras Electromecánicas (Estructuras, eléctricas, instrumentación).</li>
+                </ul>
+            </div>
+            <div class="servicio-detalle-card interactive-card">
+                <i class="fas fa-ruler-combined Service-detalle-icon"></i>
+                <h3>DISEÑO E INGENIERÍA</h3>
+                <ul class="servicio-list">
+                    <li>Planimetría y Diseño de Ingeniería.</li>
+                    <li>Levantamiento Topográfico (Gestión de proyectos).</li>
+                    <li>Estudios de Suelo.</li>
+                </ul>
+            </div>
+            <div class="servicio-detalle-card interactive-card">
+                <i class="fas fa-briefcase Service-detalle-icon"></i>
+                <h3>CONSULTORÍA</h3>
+                <ul class="servicio-list">
+                    <li>Implementación de Metodología Lean Construction y BIM.</li>
+                    <li>Business Intelligence con Power BI.</li>
+                    <li>Estimación de CAPEX y OPEX.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos-bicentenario" class="reveal">
+        <h2 class="section-title">PROYECTOS BICENTENARIO 2025</h2>
+        <p class="project-subtitle">Paquete 5 - Ejecución Exitosa</p>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <img src="bicentenario ecuador.jpg" alt="I.E. República de Ecuador">
+                <div class="project-overlay">
+                    <h4>I.E. REPÚBLICA DE ECUADOR</h4>
+                    <p style="margin-top: 10px; font-weight: bold; color: var(--celeste-accion);">ESCUELAS BICENTENARIO</p>
+                    <p style="font-size: 0.8rem; line-height: 1.3;">Comprende trabajos de acabados con instalación de ladrillo pastelero y acabado de junta asfáltica en los techos de los 8 sectores.</p>
+                    <p style="font-size: 0.75rem; margin-top: 8px;"><strong>CLIENTE:</strong> JJC CONTRATISTAS GENERALES S.A.</p>
+                    <p style="font-size: 0.75rem;"><strong>UBICACIÓN:</strong> Villa el Salvador, Lima</p>
+                    <p style="font-size: 0.75rem;"><strong>TIEMPO:</strong> JUN. 2025 - SEPT. 2025</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <img src="bicentenario carabayllo.jpg" alt="I.E. 2025 Carabayllo">
+                <div class="project-overlay">
+                    <h4>I.E. 2025 CARABAYLLO</h4>
+                    <p style="margin-top: 10px; font-weight: bold; color: var(--celeste-accion);">ESCUELAS BICENTENARIO</p>
+                    <p style="font-size: 0.8rem; line-height: 1.3;">Comprende trabajos de acabados con instalación de ladrillo pastelero y acabado de junta asfáltica en los techos de los 4 sectores.</p>
+                    <p style="font-size: 0.75rem; margin-top: 8px;"><strong>CLIENTE:</strong> JJC CONTRATISTAS GENERALES S.A.</p>
+                    <p style="font-size: 0.75rem;"><strong>UBICACIÓN:</strong> Carabayllo, Lima</p>
+                    <p style="font-size: 0.75rem;"><strong>TIEMPO:</strong> JUL. 2025 - AGOS. 2025</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <img src="bicentenario basadre.jpg" alt="I.E. Jorge Basadre 6048">
+                <div class="project-overlay">
+                    <h4>I.E. JORGE BASADRE 6048</h4>
+                    <p style="margin-top: 10px; font-weight: bold; color: var(--celeste-accion);">ESCUELAS BICENTENARIO</p>
+                    <p style="font-size: 0.8rem; line-height: 1.3;">Comprende trabajos de acabados con instalación de ladrillo pastelero y acabado de junta asfáltica en los techos de los 13 sectores.</p>
+                    <p style="font-size: 0.75rem; margin-top: 8px;"><strong>CLIENTE:</strong> JJC CONTRATISTAS GENERALES S.A.</p>
+                    <p style="font-size: 0.75rem;"><strong>UBICACIÓN:</strong> Villa el Salvador, Lima</p>
+                    <p style="font-size: 0.75rem;"><strong>TIEMPO:</strong> JUN. 2025 - SEPT. 2025</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <img src="bicentenario fe y alegria.jpg" alt="I.E. Fe y Alegría">
+                <div class="project-overlay">
+                    <h4>I.E. FE Y ALEGRÍA</h4>
+                    <p style="margin-top: 10px; font-weight: bold; color: var(--celeste-accion);">ACABADOS E INSTALACIONES</p>
+                    <p style="font-size: 0.8rem; line-height: 1.3;">Asentado de bloquetas King Kong, tarrajeo, enchape en aulas/SS.HH., instalación podotáctil y ladrillo pastelero.</p>
+                    <p style="font-size: 0.75rem; margin-top: 8px;"><strong>CLIENTE:</strong> JJC CONTRATISTAS GENERALES S.A.</p>
+                    <p style="font-size: 0.75rem;"><strong>UBICACIÓN:</strong> Villa María del Triunfo, Lima</p>
+                    <p style="font-size: 0.75rem;"><strong>TIEMPO:</strong> ABR. 2025 - OCT. 2025</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="bicentenario estella.jpg" alt="I.E. Stella Maris">
+                <div class="project-overlay">
+                    <h4>I.E. STELLA MARIS</h4>
+                    <p style="margin-top: 10px; font-weight: bold; color: var(--celeste-accion);">ACABADOS E INSTALACIONES</p>
+                    <p style="font-size: 0.8rem; line-height: 1.3;">Asentado de bloquetas King Kong y tarrajeo en muros.</p>
+                    <p style="font-size: 0.75rem; margin-top: 8px;"><strong>CLIENTE:</strong> JJC CONTRATISTAS GENERALES S.A.</p>
+                    <p style="font-size: 0.75rem;"><strong>UBICACIÓN:</strong> Villa María del Triunfo, Lima</p>
+                    <p style="font-size: 0.75rem;"><strong>TIEMPO:</strong> MAR. 2025 - JUL. 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="clientes" class="reveal">
+        <h2 class="section-title">NUESTROS CLIENTES</h2>
+        <div class="clientes-img-container">
+            <img src="Captura de pantalla 2026-04-02 134607.jpg" alt="Nuestros Clientes - RR Ramirez">
+        </div>
+    </section>
+
+    <section id="contacto" class="reveal">
+        <h2 class="section-title">CONTÁCTANOS</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Hablemos de tu próximo proyecto</h3>
+                <p>¿Tienes alguna duda o necesitas una cotización? Escríbenos directamente y nuestro equipo te atenderá de inmediato. Comunícate con <strong>RR RAMIREZ</strong> para una atención especializada.</p>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-envelope"></i>
+                    <span>oscar@rr-ramirez.com </span>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+51 959 705 932</span>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-user-tie"></i>
+                    <span>+51 904 848 552</span>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span style="font-size: 0.95rem; line-height: 1.5;">PJ.2DA . ETAPA MZA. F LOTE. 15 URB. ALAMEDA DEL PINAR (CALLE 13)<br>LIMA - LIMA - COMAS</span>
+                </div>
+            </div>
+
+            <div class="contact-form-box">
+                <form id="contactForm" action="https://formspree.io/f/mlgonvjo" method="POST">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" name="Nombre" class="form-control" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="Telefono" class="form-control" placeholder="Ej. 987 654 321" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="Email" class="form-control" placeholder="Ej. juan@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="Mensaje" class="form-control" placeholder="Describe tu proyecto o consulta aquí..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-paper-plane" style="margin-right: 8px;"></i> ENVIAR</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 30px; background: var(--azul-corp); color: white; text-align: center; font-size: 0.8rem;">
+        &copy; 2025 R.R. RAMÍREZ S.A.C. - Construyendo el desarrollo del Perú.
+    </footer>
+
+    <a href="https://wa.me/51959705932" class="whatsapp" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="38" alt="WhatsApp">
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animación Hero
+            document.getElementById('heroContent').classList.add('visible');
+            
+            const nav = document.getElementById('navbar');
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            // Lógica de Scroll (Navbar y Resaltado de menú)
+            window.addEventListener('scroll', () => {
+                // Navbar de fondo
+                nav.classList.toggle('scrolled', window.scrollY > 50);
+
+                // Resaltar menú activo dinámicamente
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(a => {
+                    a.classList.remove('active-link');
+                    if (a.getAttribute('href') === `#${current}`) {
+                        a.classList.add('active-link');
+                    }
+                });
+            });
+
+            // Intersection Observer para revelar secciones y contadores
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal');
+                        if(entry.target.classList.contains('stats')) animateCounters();
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('section, .stats').forEach(s => observer.observe(s));
+
+            // Animación de Contadores numéricos
+            let countersAnimated = false;
+            function animateCounters() {
+                if(countersAnimated) return;
+                const counters = document.querySelectorAll('.counter');
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const update = () => {
+                        const current = +counter.innerText;
+                        const inc = target / 80;
+                        if (current < target) {
+                            counter.innerText = Math.ceil(current + inc);
+                            setTimeout(update, 20);
+                        } else { counter.innerText = target; }
+                    };
+                    update();
+                });
+                countersAnimated = true;
+            }
+
+            // --- NUEVAS INTERACCIONES ---
+
+            // 1. Menú Móvil Interactivo
+            const mobileMenuBtn = document.getElementById('mobile-menu');
+            const navLinksContainer = document.getElementById('nav-links');
+            const mobileIcon = mobileMenuBtn.querySelector('i');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinksContainer.classList.toggle('active');
+                if(navLinksContainer.classList.contains('active')){
+                    mobileIcon.classList.replace('fa-bars', 'fa-times');
+                } else {
+                    mobileIcon.classList.replace('fa-times', 'fa-bars');
+                }
+            });
+
+            // Cerrar menú móvil al hacer clic en un enlace
+            navItems.forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinksContainer.classList.remove('active');
+                    mobileIcon.classList.replace('fa-times', 'fa-bars');
+                });
+            });
+
+            // 2. Efecto 3D Tilt en Tarjetas (Vanilla JS)
+            const interactiveCards = document.querySelectorAll('.interactive-card');
+            interactiveCards.forEach(card => {
+                // Preparar perspectiva en CSS mediante JS
+                card.style.transformStyle = 'preserve-3d';
+                card.style.transition = 'transform 0.1s ease'; // Rápido para seguir al mouse
+
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left; // x position within the element
+                    const y = e.clientY - rect.top;  // y position within the element
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = ((y - centerY) / centerY) * -8; // Rotación max 8 grados
+                    const rotateY = ((x - centerX) / centerX) * 8;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transition = 'transform 0.5s ease'; // Lento al regresar a su lugar
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
+
+                card.addEventListener('mouseenter', () => {
+                    card.style.transition = 'transform 0.1s ease'; // Quitar suavidad lenta al entrar
+                });
+            });
+
+            // 3. Feedback Interactivo en Formulario
+            const contactForm = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            contactForm.addEventListener('submit', () => {
+                submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin" style="margin-right: 8px;"></i> ENVIANDO...';
+                submitBtn.style.opacity = '0.8';
+                submitBtn.style.pointerEvents = 'none'; // Prevenir doble clic
+            });
+        });
+    </script>
+<a href="https://wa.me/51959705932?text=Hola%20somos%20RR%20Ram%C3%ADrez%2C%20%C2%BFen%20qu%C3%A9%20podemos%20ayudarle%3F" 
+   class="whatsapp" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+         width="38" alt="WhatsApp">
+</a>
+</body>
+</html>
